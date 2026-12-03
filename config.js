@@ -15,7 +15,7 @@ window.CFG={
   certificates:{name:'Hall of Proof',file:''}
  },
  photos:{
-  profile:'assets/silun.jpg',
+  profile:'assets/photos/silun.jpg',
   'g-boxing':'assets/photos/boxing.jpg',
   'g-rugby':'assets/photos/rugby.jpg',
   'g-sky':'assets/photos/astronomy.jpg'
