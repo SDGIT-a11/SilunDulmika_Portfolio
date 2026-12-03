@@ -3,17 +3,19 @@
            Leave '' to use the built-in generated ambience for that page.
    photos: paths to your images. Missing files are simply skipped. */
 window.CFG={
- volume:.5,
- tracks:{
-  whoami:{name:'Cold Boot',file:''},
-  arsenal:{name:'Toolchain',file:''},
-  projects:{name:'Build Log',file:''},
-  leadership:{name:'Command Deck',file:''},
-  beyond:{name:'Ring and Sky',file:''},
-  contact:{name:'Open Channel',file:''},
-  research:{name:'Case Files',file:''},
-  certificates:{name:'Hall of Proof',file:''}
- },
+ volume:.35,
+
+tracks:{
+  whoami:{name:'Cyber Startup',file:'assets/audio/background.mp3'},
+  arsenal:{name:'Digital Atmosphere',file:'assets/audio/background.mp3'},
+  projects:{name:'Future Technology',file:'assets/audio/background.mp3'},
+  leadership:{name:'Command Center',file:'assets/audio/background.mp3'},
+  beyond:{name:'Cyber Space',file:'assets/audio/background.mp3'},
+  contact:{name:'Open Channel',file:'assets/audio/background.mp3'},
+  research:{name:'Cyber Research',file:'assets/audio/background.mp3'},
+  certificates:{name:'Digital Archives',file:'assets/audio/background.mp3'}
+},
+
  photos:{
   profile:'assets/silun.jpg',
   'g-boxing':'assets/photos/boxing.jpg',
