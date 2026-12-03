@@ -67,7 +67,74 @@ function file(u,k){const a=new Audio(u);a.loop=true;a.volume=0;a.play().catch(()
 const r={a,stop(){clearInterval(t);const q=setInterval(()=>{a.volume=Math.max(0,a.volume-.06);a.volume<.02&&(clearInterval(q),a.pause())},60)}};a.onerror=()=>{if(cur===r){init();cur=synth(k)}};return r}
 async function play(k){want=k;const n=++tk,T=CFG.tracks[k]||{};nm.textContent=on?T.name||'':'';if(!on)return;cur&&cur.stop();cur=null;const b=await dbget('a:'+k),u=b?URL.createObjectURL(b):T.file;if(n!==tk||!on)return;init();cur=u?file(u,k):synth(k)}
 function set(v){on=v;try{localStorage.snd=v?1:0}catch(e){}bt.textContent=v?'♪ sound on':'♪ sound off';if(v){init();ac&&ac.resume();want&&play(want)}else{tk++;cur&&cur.stop();cur=null;nm.textContent=''}}
-bt.onclick=()=>set(!on);rg.oninput=()=>{vol=+rg.value;mg&&(mg.gain.value=vol);cur&&cur.a&&(cur.a.volume=vol)};
+
+/* UI sound effects */
+function fx(type) {
+    if (!on) return;
+
+    init();
+    if (!ac) return;
+
+    if (ac.state === 'suspended') {
+        ac.resume();
+    }
+
+    const now = ac.currentTime;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+
+    const settings = {
+        hover: { freq: 680, end: 850, duration: 0.07, volume: 0.025 },
+        click: { freq: 480, end: 240, duration: 0.12, volume: 0.07 },
+        intro: { freq: 330, end: 990, duration: 0.35, volume: 0.09 }
+    };
+
+    const s = settings[type] || settings.click;
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(s.freq, now);
+    osc.frequency.exponentialRampToValueAtTime(
+        s.end, now + s.duration
+    );
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(
+        s.volume, now + 0.015
+    );
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001, now + s.duration
+    );
+
+    osc.connect(gain);
+    gain.connect(mg);
+
+    osc.start(now);
+    osc.stop(now + s.duration + 0.02);
+}
+
+/* Hover sound */
+document.addEventListener('pointerover', e => {
+    const el = e.target.closest('a, button, .btn');
+
+    if (!el || ui.contains(el) || el.contains(e.relatedTarget)) return;
+
+    fx('hover');
+});
+
+/* Click and intro sounds */
+document.addEventListener('click', e => {
+    if (e.target.closest('#boot')) {
+        fx('intro');
+        return;
+    }
+
+    if (ui.contains(e.target)) return;
+
+    if (e.target.closest('a, button, .btn')) {
+        fx('click');
+    }
+});
+rg.oninput=()=>{vol=+rg.value;mg&&(mg.gain.value=vol);cur&&cur.a&&(cur.a.volume=vol)};
 ['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{if(on){init();ac&&ac.state!=='running'&&ac.resume();cur&&cur.a&&cur.a.paused&&cur.a.play().catch(()=>{})}}));
 let st=false;try{st=localStorage.snd==='1'}catch(e){}if(st)set(true);
 return{play,set}})();
