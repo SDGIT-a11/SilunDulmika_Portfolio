@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{sessionStorage.cv&&(document.documentElement.className="cv")}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cybersecurity News | Silun Dulmika</title>
+<meta name="description" content="Cybersecurity news notes, summaries and original sources curated by Silun Dulmika.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="news">
+<canvas id="rain"></canvas><div id="glow"></div>
+<nav class="top">
+  <b>SD_</b>
+  <a href="index.html">Codex</a>
+  <a href="research.html">Research</a>
+  <a href="certificates.html">Certificates</a>
+  <a href="mailto:silundulmika1323@gmail.com">Contact</a>
+  <a class="news-nav on" href="news.html" aria-current="page">◉ CYBER NEWS</a>
+</nav>
+<main class="wrap news-wrap">
+  <div class="cmd">cat ./news.json</div>
+  <div class="news-heading">
+    <div>
+      <h1 class="sp">Cybersecurity News</h1>
+      <p class="mu news-intro">A personal collection of cybersecurity stories, explained in my own words and linked to their original sources.</p>
+    </div>
+    <div class="news-counter" aria-live="polite"><span id="news-count">0</span><small>STORIES PUBLISHED</small></div>
+  </div>
+  <div class="news-toolbar"><span class="chip">CURATED BY SILUN</span><span class="mu s" id="news-status" aria-live="polite">Loading stories…</span></div>
+  <section id="news-grid" class="news-grid" aria-label="Cybersecurity news stories">
+    <p class="mu">Loading stories…</p>
+  </section>
+  <p class="news-footnote mu s">Each summary is a personal explanation. Visit the linked original source for the full report and updates.</p>
+  <a class="btn" href="index.html">← Back to the codex</a>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="news.js"></script>
+</body>
+</html>
