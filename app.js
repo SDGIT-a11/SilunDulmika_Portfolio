@@ -67,6 +67,7 @@ function file(u,k){const a=new Audio(u);a.loop=true;a.volume=0;a.play().catch(()
 const r={a,stop(){clearInterval(t);const q=setInterval(()=>{a.volume=Math.max(0,a.volume-.06);a.volume<.02&&(clearInterval(q),a.pause())},60)}};a.onerror=()=>{if(cur===r){init();cur=synth(k)}};return r}
 async function play(k){want=k;const n=++tk,T=CFG.tracks[k]||{};nm.textContent=on?T.name||'':'';if(!on)return;cur&&cur.stop();cur=null;const b=await dbget('a:'+k),u=b?URL.createObjectURL(b):T.file;if(n!==tk||!on)return;init();cur=u?file(u,k):synth(k)}
 
+
 function set(v) {
     on = v;
 
@@ -89,23 +90,18 @@ function set(v) {
     } else {
         tk++;
 
-        if (cur) {
-            cur.stop();
-        }
+        if (cur) cur.stop();
 
         cur = null;
         nm.textContent = '';
     }
 }
 
-//CONNECT SOUND BUTTON
+// Only ONE click listener!
 bt.addEventListener('click', function() {
     set(!on);
 });
 
-bt.addEventListener('click', function() {
-    set(!on);
-});
 /* UI sound effects */
 function fx(type) {
     if (!on) return;
