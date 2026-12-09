@@ -12,8 +12,9 @@ tracks:{
   leadership:{name:'Command Center',file:'assets/audio/background.mp3'},
   beyond:{name:'Cyber Space',file:'assets/audio/background.mp3'},
   contact:{name:'Open Channel',file:'assets/audio/background.mp3'},
-  research:{name:'Cyber Research',file:'assets/audio/background.mp3'},
-  certificates:{name:'Digital Archives',file:'assets/audio/background.mp3'}
+    research:{name:'Cyber Research',file:'assets/audio/background.mp3'},
+  certificates:{name:'Digital Archives',file:'assets/audio/background.mp3'},
+  news:{name:'Cyber News',file:'assets/audio/news.mp3'}
 },
 
 photos:{
