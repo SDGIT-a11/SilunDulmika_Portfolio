@@ -16,10 +16,10 @@ tracks:{
   certificates:{name:'Digital Archives',file:'assets/audio/background.mp3'}
 },
 
- photos:{
-  profile:'assets/silun.jpg',
+photos:{
+  profile:'assets/photos/silun.jpg',
   'g-boxing':'assets/photos/boxing.jpg',
   'g-rugby':'assets/photos/rugby.jpg',
   'g-sky':'assets/photos/astronomy.jpg'
- }
+}
 };
